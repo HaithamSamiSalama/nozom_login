@@ -94,7 +94,7 @@
     </div>
 </div>
 
-{% elif expiry_date and remaining_days is not none and remaining_days <= 60 %}
+{% elif expiry_date and remaining_days is not none and 0 <= remaining_days <= 5 %}
 <div class="subscription-panel {% if show_remaining_days %}subscription-warning{% else %}subscription-active{% endif %}">
     <div class="subscription-icon">
         <svg

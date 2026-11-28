@@ -143,7 +143,7 @@ def get_context(context):
 		subscription_status.get("blocked")
 	)
 
-	# Presentation only: countdown is shown at 30 days or fewer.
+	# Presentation only: countdown is shown during the final 5 days.
 	# Uses the existing remaining_days value from get_subscription_status().
 	show_remaining_days = False
 	remaining_days_label = None
@@ -157,7 +157,7 @@ def get_context(context):
 		except (TypeError, ValueError):
 			days_left = None
 
-		if days_left is not None and days_left <= 30:
+		if days_left is not None and 0 <= days_left <= 5:
 			show_remaining_days = True
 			if days_left == 1:
 				remaining_days_label = _("1 day remaining")
