@@ -35,7 +35,7 @@
 {# Matches nozom.cloud header pattern: globe + label for the other language. #}
 {% set next_lang = "ar" if login_locale == "en" else "en" %}
 {% set lang_label = _("Switch to Arabic") if login_locale == "en" else _("Switch to English") %}
-{% set lang_text = "العربية" if login_locale == "en" else "English" %}
+{% set lang_text = "عربي" if login_locale == "en" else "English" %}
 <button
     type="button"
     class="nozom-login-lang-toggle"
@@ -203,7 +203,14 @@
                 class="toggle-password"
                 data-target="#login_password"
             >
-                {{ _("Show") }}
+                <svg class="nz-eye" viewBox="0 0 24 24" width="20" height="20"
+         fill="none" stroke="currentColor" stroke-width="1.7"
+         aria-hidden="true">
+        <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>
+        <circle cx="12" cy="12" r="3"/>
+        <path class="nz-eye-slash" d="M3 3l18 18"/>
+    </svg>
+    <span class="sr-only">{{ _("Show") }}</span>
             </button>
         </div>
     </div>
@@ -231,30 +238,119 @@
 {% endmacro %}
 
 {% block page_content %}
-<main class="login-shell">
+<!-- NOZOM_LOGIN_STAGE10B -->
+<main class="login-shell nz-login-v10"
+      dir="{{ 'rtl' if login_locale == 'ar' else 'ltr' }}"
+      data-nz-theme="light">
+    <div class="nz-wave nz-wave-one" aria-hidden="true"></div>
+    <div class="nz-wave nz-wave-two" aria-hidden="true"></div>
     <div class="nozom-login-topbar">
-        {{ language_switcher() }}
+        <div class="nz-theme-control">
+        <button type="button" class="nz-theme-button"
+                aria-label="{{ 'تبديل المظهر' if login_locale == 'ar' else 'Change appearance' }}"
+                aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="19" height="19"
+                 fill="none" stroke="currentColor" stroke-width="1.7">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/>
+            </svg>
+        </button>
+        <div class="nz-theme-menu" hidden>
+            <button type="button" data-mode="light">{{ 'فاتح' if login_locale == 'ar' else 'Light' }}</button>
+            <button type="button" data-mode="dark">{{ 'داكن' if login_locale == 'ar' else 'Dark' }}</button>
+            <button type="button" data-mode="auto">{{ 'تلقائي' if login_locale == 'ar' else 'System' }}</button>
+        </div>
+    </div>
+    {{ language_switcher() }}
     </div>
 
     <section class="for-login login-layout">
         <div class="brand-panel">
             {{ nozom_brand() }}
 
-            <div class="brand-message">
-                <span class="brand-kicker">
-                    {{ _("Business Systems. Connected.") }}
-                </span>
 
-                <h1>
-                    {{ _("Run your business from one place.") }}
-                </h1>
+<div class="brand-message">
+    <span class="brand-kicker">BUSINESS SYSTEMS. CONNECTED.</span>
+    <h1>{{ 'جميع أعمالك في مكان واحد' if login_locale == 'ar' else 'All your business in one place' }}</h1>
+    <p>{{ 'نظام أعمال متكامل. تجربة أكثر سهولة.' if login_locale == 'ar' else 'Connected business. Simplified experience.' }}</p>
+</div>
 
-                <p>
-                    {{ _("Finance, sales, people, inventory, and operations inside one connected cloud system.") }}
-                </p>
-            </div>
+<div class="nz-business-art" aria-hidden="true">
+<svg viewBox="0 0 540 310" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="nzScreen" x2="1" y2="1">
+    <stop stop-color="#edf5ff"/>
+    <stop offset="1" stop-color="#e8e7ff"/>
+  </linearGradient>
+  <linearGradient id="nzBar" x2="0" y2="1">
+    <stop stop-color="#27b8f4"/>
+    <stop offset="1" stop-color="#5557dc"/>
+  </linearGradient>
+</defs>
 
-            {{ subscription_panel() }}
+<ellipse cx="270" cy="286" rx="184" ry="13" fill="#8296c8" opacity=".15"/>
+
+<circle cx="270" cy="143" r="131" fill="#dce9ff" opacity=".55"/>
+<circle cx="270" cy="143" r="108" fill="none" stroke="#a5baf4" stroke-dasharray="5 8"/>
+
+<rect x="112" y="48" width="316" height="205" rx="17" fill="#263957"/>
+<rect x="122" y="58" width="296" height="180" rx="9" fill="url(#nzScreen)"/>
+
+<rect x="135" y="72" width="270" height="23" rx="6" fill="#fff"/>
+<circle cx="148" cy="83" r="4" fill="#30b4f1"/>
+<circle cx="161" cy="83" r="4" fill="#9a8af1"/>
+<rect x="180" y="79" width="72" height="7" rx="3" fill="#cbd8ed"/>
+
+<rect x="135" y="105" width="66" height="119" rx="7" fill="#fff"/>
+<g fill="#bdcce6">
+<rect x="145" y="119" width="45" height="7" rx="3"/>
+<rect x="145" y="139" width="36" height="7" rx="3"/>
+<rect x="145" y="159" width="42" height="7" rx="3"/>
+<rect x="145" y="179" width="30" height="7" rx="3"/>
+</g>
+
+<rect x="211" y="105" width="194" height="119" rx="7" fill="#fff"/>
+<path d="M225 205h166M225 180h166M225 155h166M225 130h166" stroke="#e4ebf6"/>
+<g fill="url(#nzBar)">
+<rect x="237" y="175" width="19" height="30" rx="4"/>
+<rect x="269" y="155" width="19" height="50" rx="4"/>
+<rect x="301" y="167" width="19" height="38" rx="4"/>
+<rect x="333" y="137" width="19" height="68" rx="4"/>
+<rect x="365" y="120" width="19" height="85" rx="4"/>
+</g>
+<path d="M246 166l32-23 32 9 32-29 32-15" fill="none" stroke="#7660e7" stroke-width="3"/>
+
+<path d="M246 253h48l7 23h-62z" fill="#8095b7"/>
+<rect x="215" y="275" width="110" height="8" rx="4" fill="#536c94"/>
+
+<g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+<rect x="34" y="44" width="69" height="69" rx="17" fill="#fff"/>
+<g transform="translate(48 58)" fill="none" stroke="#3579e8">
+<path d="M3 5h7l5 25h23l5-19H12"/>
+<circle cx="19" cy="37" r="3"/>
+<circle cx="35" cy="37" r="3"/>
+</g>
+
+<rect x="437" y="27" width="69" height="69" rx="17" fill="#fff"/>
+<g transform="translate(452 42)" fill="none" stroke="#7861e8">
+<rect x="2" y="2" width="35" height="40" rx="5"/>
+<path d="M9 10h21M10 20h3m9 0h3m-15 9h3m9 0h3"/>
+</g>
+
+<rect x="19" y="180" width="69" height="69" rx="17" fill="#fff"/>
+<g transform="translate(34 194)" fill="none" stroke="#16a58a">
+<path d="M2 11l18-9 18 9v22l-18 9-18-9zM2 11l18 10 18-10M20 21v21"/>
+</g>
+
+<rect x="451" y="172" width="69" height="69" rx="17" fill="#fff"/>
+<g transform="translate(465 186)" fill="none" stroke="#e39139">
+<circle cx="20" cy="10" r="8"/>
+<path d="M3 39v-6a17 17 0 0 1 34 0v6"/>
+</g>
+</g>
+</svg>
+</div>
+{{ subscription_panel() }}
 
             <a
                 class="service-provider"
@@ -440,10 +536,12 @@ document.addEventListener("DOMContentLoaded", function () {
                         ? "password"
                         : "text";
 
-                button.textContent =
-                    visible
-                        ? "{{ _('Show') }}"
-                        : "{{ _('Hide') }}";
+                const label = visible
+                    ? {{ _("Show") | tojson }}
+                    : {{ _("Hide") | tojson }};
+                button.querySelector(".sr-only").textContent = label;
+                button.setAttribute("aria-label", label);
+                button.setAttribute("aria-pressed", String(!visible));
             });
         });
 
@@ -621,6 +719,60 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     );
 })();
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const shell = document.querySelector(".nz-login-v10");
+    const button = shell.querySelector(".nz-theme-button");
+    const menu = shell.querySelector(".nz-theme-menu");
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    let mode = "light";
+
+    try {
+        mode = localStorage.getItem("nozom-login-theme") || "light";
+    } catch (_) {}
+
+    function applyTheme() {
+        shell.dataset.nzTheme =
+            mode === "auto" ? (media.matches ? "dark" : "light") : mode;
+        menu.querySelectorAll("[data-mode]").forEach(function (item) {
+            item.setAttribute("aria-pressed", String(item.dataset.mode === mode));
+        });
+    }
+
+    if (!["light", "dark", "auto"].includes(mode)) mode = "light";
+    applyTheme();
+
+    button.addEventListener("click", function () {
+        menu.hidden = !menu.hidden;
+        button.setAttribute("aria-expanded", String(!menu.hidden));
+    });
+
+    menu.querySelectorAll("[data-mode]").forEach(function (item) {
+        item.addEventListener("click", function () {
+            mode = item.dataset.mode;
+            try {
+                localStorage.setItem("nozom-login-theme", mode);
+            } catch (_) {}
+            applyTheme();
+            menu.hidden = true;
+            button.setAttribute("aria-expanded", "false");
+        });
+    });
+
+    document.addEventListener("click", function (event) {
+        if (!event.target.closest(".nz-theme-control")) {
+            menu.hidden = true;
+            button.setAttribute("aria-expanded", "false");
+        }
+    });
+
+    if (media.addEventListener) {
+        media.addEventListener("change", applyTheme);
+    }
+});
 </script>
 
 {% endblock %}
