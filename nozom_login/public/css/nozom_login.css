@@ -1137,3 +1137,380 @@ html[dir="rtl"] .toggle-password {
     font-weight: 600;
     text-decoration: underline;
 }
+
+
+/* NOZOM_LOGIN_LIGHT_STAGE2 */
+
+:root {
+    --nozom-navy: #f5f9ff;
+    --nozom-navy-light: #e5f0ff;
+    --nozom-blue: #1478ff;
+    --nozom-cyan: #0876d9;
+    --nozom-text: #102747;
+    --nozom-muted: #526781;
+    --nozom-border: #dce6f3;
+    --nozom-card: #ffffff;
+}
+
+html.nozom-login-page {
+    color-scheme: light;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 10% 15%,
+            #d8ebff 0%, transparent 45%),
+        radial-gradient(ellipse at 90% 90%,
+            #cde8ff 0%, transparent 42%),
+        linear-gradient(135deg,
+            #ffffff, #edf5ff) !important;
+    color: var(--nozom-text) !important;
+    overflow-x: hidden !important;
+}
+
+.login-shell {
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    width: 100% !important;
+    padding: 52px 48px 30px !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.login-layout {
+    width: min(1180px, 100%) !important;
+    margin: 0 auto !important;
+    grid-template-columns:
+        minmax(0, 1.2fr) minmax(340px, 440px);
+    gap: clamp(30px, 5vw, 80px);
+    align-items: center;
+}
+
+.brand-panel {
+    min-width: 0;
+}
+
+.brand-panel .nozom-brand {
+    justify-content: flex-start !important;
+}
+
+.nozom-logo-link,
+.nozom-brand-compact .nozom-logo-link {
+    margin: 0 0 12px !important;
+}
+
+.nozom-logo {
+    width: clamp(150px, 18vw, 240px) !important;
+    max-height: 155px !important;
+    object-fit: contain !important;
+}
+
+.brand-message {
+    margin-top: 12px !important;
+}
+
+.brand-kicker {
+    color: #0876d9 !important;
+    font-size: 12px;
+}
+
+.brand-message h1 {
+    color: #102747 !important;
+    font-size: clamp(30px, 3.8vw, 52px);
+    line-height: 1.12;
+    margin-top: 10px;
+}
+
+.brand-message p {
+    color: #526781 !important;
+    margin-top: 12px;
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.login-content.page-card {
+    background: rgba(255,255,255,.97) !important;
+    border: 1px solid #dce6f3 !important;
+    border-radius: 24px !important;
+    padding: 30px !important;
+    box-shadow:
+        0 20px 60px rgba(24,76,140,.12),
+        0 4px 12px rgba(24,76,140,.05) !important;
+    backdrop-filter: none !important;
+    color: #102747 !important;
+}
+
+.login-card-heading {
+    margin: 0 0 20px !important;
+}
+
+.login-card-heading > span {
+    color: #0876d9 !important;
+    font-size: 11px;
+}
+
+.login-card-heading h2 {
+    color: #102747 !important;
+    font-size: 30px;
+    line-height: 1.2;
+}
+
+.login-company-name {
+    color: #164e91 !important;
+    overflow-wrap: anywhere;
+    font-size: 21px !important;
+}
+
+.login-card-heading p {
+    color: #526781 !important;
+    font-size: 13px;
+}
+
+.login-shell .form-control {
+    height: 46px !important;
+    color: #102747 !important;
+    background: #f5f8fc !important;
+    border: 1px solid #d8e3f0 !important;
+    border-radius: 11px !important;
+}
+
+.login-shell .form-control::placeholder {
+    color: #64748b !important;
+}
+
+.login-shell .form-control:focus {
+    background: #fff !important;
+    border-color: #1478ff !important;
+    box-shadow:
+        0 0 0 3px rgba(20,120,255,.12) !important;
+}
+
+.login-shell .form-control:disabled {
+    background: #edf1f6 !important;
+    opacity: .8;
+}
+
+.login-shell .form-group {
+    margin-bottom: 12px !important;
+}
+
+.login-shell .field-icon {
+    color: #64748b !important;
+}
+
+.login-shell .toggle-password,
+.login-shell .forgot-password-message a,
+.login-shell .back-to-login a {
+    color: #0866cc !important;
+}
+
+.login-shell .page-card-body {
+    padding: 0 !important;
+}
+
+.login-shell .page-card-actions {
+    margin-top: 16px !important;
+    padding: 0 !important;
+}
+
+.login-shell .btn-login,
+.login-shell .btn-forgot {
+    min-height: 46px !important;
+    border-radius: 11px !important;
+    background:
+        linear-gradient(110deg,#168cf5,#075bd7) !important;
+    box-shadow: 0 8px 20px rgba(20,120,255,.18) !important;
+}
+
+.login-shell .btn-login:disabled {
+    background: #aab9cc !important;
+    box-shadow: none !important;
+}
+
+.nozom-login-lang-toggle {
+    color: #164e91 !important;
+    background: #ffffff !important;
+    border: 1px solid #dce6f3 !important;
+    padding: 0 14px !important;
+}
+
+.nozom-login-lang-toggle:hover {
+    background: #e5f0ff !important;
+}
+
+.subscription-panel {
+    margin-top: 18px !important;
+    padding: 11px 14px !important;
+    border-radius: 12px !important;
+    color: #166534 !important;
+    background: #effbf4 !important;
+    border-color: #bbebce !important;
+}
+
+.subscription-panel p {
+    color: inherit !important;
+}
+
+.subscription-warning {
+    color: #92400e !important;
+    background: #fff8e6 !important;
+    border-color: #f5d58c !important;
+}
+
+.subscription-blocked {
+    color: #991b1b !important;
+    background: #fff1f2 !important;
+    border-color: #fecdd3 !important;
+}
+
+.subscription-development {
+    color: #1e40af !important;
+    background: #eff6ff !important;
+    border-color: #bfdbfe !important;
+}
+
+.subscription-source-warning {
+    color: #92400e !important;
+}
+
+.service-provider {
+    margin-top: 18px !important;
+}
+
+.service-provider strong {
+    color: #0876d9 !important;
+}
+
+.nozom-online-user-limit-message {
+    color: #991b1b !important;
+    background: #fff1f2 !important;
+    border-color: #fecdd3 !important;
+}
+
+.whatsapp-logo {
+    width: 46px !important;
+    height: 46px !important;
+    right: 12px !important;
+    bottom: 12px !important;
+}
+
+.whatsapp-logo img {
+    width: 28px !important;
+    height: 28px !important;
+}
+
+@media (max-height: 720px) and (min-width: 881px) {
+    .login-shell {
+        padding: 44px 30px 18px !important;
+    }
+
+    .login-content.page-card {
+        padding: 22px 26px !important;
+    }
+
+    .brand-panel .nozom-logo {
+        max-height: 105px !important;
+    }
+
+    .brand-message h1 {
+        font-size: clamp(28px, 3.5vw, 40px);
+    }
+
+    .brand-message p {
+        font-size: 13px;
+    }
+
+    .login-card-heading {
+        margin-bottom: 14px !important;
+    }
+
+    .login-card-heading h2 {
+        font-size: 26px !important;
+    }
+
+    .subscription-panel,
+    .service-provider {
+        margin-top: 12px !important;
+    }
+}
+
+@media (max-width: 880px) {
+    .login-shell {
+        padding: 52px 14px 62px !important;
+    }
+
+    .login-layout {
+        max-width: 440px !important;
+    }
+
+    .login-content.page-card {
+        padding: 22px !important;
+    }
+
+    .nozom-brand-compact .nozom-logo {
+        width: 155px !important;
+        max-height: 85px !important;
+    }
+
+    .nozom-brand-compact .nozom-logo-link {
+        margin: 0 auto 8px !important;
+    }
+
+    .mobile-service-provider {
+        margin-top: 12px !important;
+    }
+
+    .login-card-heading {
+        margin-bottom: 14px !important;
+    }
+}
+
+@media (max-height: 600px) {
+    .login-content.page-card {
+        padding: 16px 22px !important;
+    }
+
+    .login-card-heading h2 {
+        font-size: 24px !important;
+    }
+
+    .login-company-name {
+        font-size: 18px !important;
+        margin: 5px 0 !important;
+    }
+
+    .login-company-name::after {
+        margin-top: 5px !important;
+    }
+
+    .login-card-heading {
+        margin-bottom: 10px !important;
+    }
+
+    .login-shell .form-group {
+        margin-bottom: 8px !important;
+    }
+
+    .login-shell .page-card-actions {
+        margin-top: 10px !important;
+    }
+
+    .nozom-brand-compact .nozom-logo {
+        max-height: 58px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-shell {
+        padding: 48px 10px 62px !important;
+    }
+
+    .login-content.page-card {
+        padding: 18px !important;
+        border-radius: 18px !important;
+    }
+
+    .login-card-heading h2 {
+        font-size: 24px !important;
+    }
+}
